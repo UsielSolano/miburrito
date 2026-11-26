@@ -121,7 +121,7 @@ const CarritoModal = ({ onCerrar }) => {
     }
     if (tipoPago === 'efectivo') {
       if (!pagoCon.trim()) {
-        alert('Indica con cuánto pagarás para que el repartidor lleve cambio');
+        alert('Indica con cuánto pagarás');
         return;
       }
       if (!cambioValido) {
@@ -150,7 +150,7 @@ const CarritoModal = ({ onCerrar }) => {
       mensaje += `*${i + 1}. Burrito de ${item.nombre}* (x${item.cantidad})\n`;
       mensaje += item.esLowCarb
         ? `   🌿 Low Carb (sin tortilla)\n`
-        : `   Base: arroz rojo, frijol, lechuga\n`;
+        : `   Base: arroz rojo, frijol, \n`;
 
       const salsas = Object.entries(item.salsas || {})
         .filter(([, n]) => n > 0)
@@ -226,7 +226,7 @@ const CarritoModal = ({ onCerrar }) => {
                     <p className="item-detalle">
                       {item.esLowCarb
                         ? 'Low Carb (sin tortilla)'
-                        : 'Arroz rojo · Frijol · Lechuga'}
+                        : 'Arroz rojo · Frijol · '}
                     </p>
                     <p className="item-detalle">{formatearOpciones(item)}</p>
                   </div>
@@ -477,7 +477,7 @@ const CarritoModal = ({ onCerrar }) => {
                     >
                       {cambioValido ? (
                         <p>
-                          💰 Cambio que llevará el repartidor:{' '}
+                          💰 Cambio que se te dará es de:{' '}
                           <strong>${cambio.toFixed(2)}</strong>
                         </p>
                       ) : (

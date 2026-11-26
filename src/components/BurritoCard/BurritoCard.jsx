@@ -110,8 +110,8 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           {esPapas
             ? 'Papas gajo de 300 g · Puedes agregar proteína extra'
             : esLowCarb
-            ? 'Lechuga · Arroz rojo · Frijol · Queso'
-            : 'Arroz rojo · Frijol · Lechuga · Queso'}
+            ? ' · Arroz rojo · Frijol · Queso'
+            : 'Arroz rojo · Frijol ·  · Queso'}
         </p>
         <p className="precio">${burrito.precio}</p>
         <button onClick={() => setModalAbierto(true)}>Personalizar</button>
@@ -188,7 +188,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
                 value={extraProteina}
                 onChange={(e) => setExtraProteina(e.target.value)}
               >
-                <option value="">Sin extra</option>
+                <option value="">Ver extras</option>
                 {EXTRAS_PROTEINA.map((e) => (
                   <option key={e} value={e}>
                     {e}

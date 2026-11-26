@@ -25,7 +25,7 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
     <section className="menu-section" id="menu">
       <h2>Menú de Burritos</h2>
       <p className="menu-nota">
-        Todos incluyen: arroz rojo, frijol y lechuga · Salsas, aderezos y pico de gallo (1 de cada uno gratis)
+        Todos incluyen: arroz rojo y frijol · Salsas, aderezos y pico de gallo (1 de cada uno gratis)
       </p>
       <div className="menu-grid">
         {burritos.map((b, i) => (
