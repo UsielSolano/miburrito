@@ -23,9 +23,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [cantidad, setCantidad] = useState(1);
   const [extraProteina, setExtraProteina] = useState('');
-  
-  // Estado para el carrusel en la TARJETA
-  const [imgActual, setImgActual] = useState(0); 
+  const [imgActual, setImgActual] = useState(0);
 
   const [salsas, setSalsas] = useState({ Roja: 0, Verde: 0 });
   const [aderezos, setAderezos] = useState({ Ranch: 0, Chipotle: 0 });
@@ -72,15 +70,14 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   };
 
   const handleAgregar = () => {
-    if (!esPapas) {
-      if (totalSalsas === 0) {
-        alert('Elige al menos 1 salsa');
-        return;
-      }
-      if (totalAderezos === 0) {
-        alert('Elige al menos 1 aderezo');
-        return;
-      }
+    // Ahora validamos salsa y aderezo TAMBIÉN para las papas
+    if (totalSalsas === 0) {
+      alert('Elige al menos 1 salsa');
+      return;
+    }
+    if (totalAderezos === 0) {
+      alert('Elige al menos 1 aderezo');
+      return;
     }
 
     const item = {
@@ -109,9 +106,8 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
     if (cantidad > 1) setCantidad(cantidad - 1);
   };
 
-  // Handlers del carrusel
   const nextImg = (e) => {
-    e.stopPropagation(); // Evita que se abra el modal si se le da clic a los botones
+    e.stopPropagation();
     setImgActual((prev) => (prev + 1) % IMAGENES_PAPAS.length);
   };
   
@@ -127,9 +123,9 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           esPapas ? 'papas' : ''
         }`}
       >
-
         
-        {/* ── CARRUSEL EN LA TARJETA (SOLO PAPAS) ── */}
+        
+        {/* CARRUSEL EN LA TARJETA (SOLO PAPAS) */}
         {esPapas && (
           <div className="carrusel-card-container">
             <img 
@@ -164,47 +160,43 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
             {esLowCarb && (
               <p className="nota-lowcarb">Versión sin tortilla · LOW CARB 🥗</p>
             )}
-            {esPapas && <p className="nota-papas">🍟 Papas gajo de 250 g (en crudo)</p>}
+            {esPapas && <p className="nota-papas">Papas gajo de 250 g (en crudo)</p>}
 
-            {/* SALSAS (solo burritos) */}
-            {!esPapas && (
-              <div className="opcion-grupo">
-                <p className="opcion-titulo">
-                  Salsas <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
-                </p>
-                {SALSAS.map((s) => (
-                  <div key={s} className="opcion-fila">
-                    <span>{s}</span>
-                    <div className="contador">
-                      <button onClick={() => cambiarSalsa(s, -1)}>−</button>
-                      <span>{salsas[s]}</span>
-                      <button onClick={() => cambiarSalsa(s, 1)}>+</button>
-                    </div>
+            {/* SALSAS (Ahora visible para burritos Y papas) */}
+            <div className="opcion-grupo">
+              <p className="opcion-titulo">
+                Salsas <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
+              </p>
+              {SALSAS.map((s) => (
+                <div key={s} className="opcion-fila">
+                  <span>{s}</span>
+                  <div className="contador">
+                    <button onClick={() => cambiarSalsa(s, -1)}>−</button>
+                    <span>{salsas[s]}</span>
+                    <button onClick={() => cambiarSalsa(s, 1)}>+</button>
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
 
-            {/* ADEREZOS (solo burritos) */}
-            {!esPapas && (
-              <div className="opcion-grupo">
-                <p className="opcion-titulo">
-                  Aderezos <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
-                </p>
-                {ADEREZOS.map((a) => (
-                  <div key={a} className="opcion-fila">
-                    <span>{a}</span>
-                    <div className="contador">
-                      <button onClick={() => cambiarAderezo(a, -1)}>−</button>
-                      <span>{aderezos[a]}</span>
-                      <button onClick={() => cambiarAderezo(a, 1)}>+</button>
-                    </div>
+            {/* ADEREZOS (Ahora visible para burritos Y papas) */}
+            <div className="opcion-grupo">
+              <p className="opcion-titulo">
+                Aderezos <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
+              </p>
+              {ADEREZOS.map((a) => (
+                <div key={a} className="opcion-fila">
+                  <span>{a}</span>
+                  <div className="contador">
+                    <button onClick={() => cambiarAderezo(a, -1)}>−</button>
+                    <span>{aderezos[a]}</span>
+                    <button onClick={() => cambiarAderezo(a, 1)}>+</button>
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
 
-            {/* PICO DE GALLO (solo burritos) */}
+            {/* PICO DE GALLO (Se mantiene exclusivo de burritos. Quita el !esPapas si lo quieres en papas) */}
             {!esPapas && (
               <div className="opcion-grupo">
                 <p className="opcion-titulo">

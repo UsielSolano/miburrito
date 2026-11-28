@@ -5,12 +5,12 @@ const Especialidades = () => {
     {
       nombre: 'Burrito de Arrachera',
       descripcion: 'Jugosa arrachera a la parrilla con todos los ingredientes',
-      img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400',
+      img: '',
     },
     {
       nombre: 'Burrito de Pollo',
       descripcion: 'Pollo sazonado con nuestra receta secreta',
-      img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400',
+      img: '',
     },
   ];
 

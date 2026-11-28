@@ -16,7 +16,7 @@ const burritosLowCarb = [
   { nombre: 'Natural ', precio: 95 },
 ];
 
-const papas = [{ nombre: 'Papas Gajo', precio: 75 }];
+const papas = [{ nombre: 'Papas Gajo', precio: 85 }];
 
 const MenuBurritos = ({ onAbrirCarrito }) => {
   const { carrito } = useCarrito();
