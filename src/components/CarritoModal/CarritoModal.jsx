@@ -4,7 +4,7 @@ import { buscarZona } from '../../utils/calcularEnvio';
 import Horario from '../Horario/Horario';
 import './CarritoModal.css';
 
-const WHATSAPP_NUMERO = '523121508470';
+const WHATSAPP_NUMERO = '523121480120';
 const DIRECCION_PICKUP = 'Calle Castilla #1383, Montellano 2';
 
 const DATOS_TRANSFERENCIA = {
@@ -142,14 +142,14 @@ const CarritoModal = ({ onCerrar }) => {
       }
       mensaje += `\n`;
     } else {
-      mensaje += `*🏪 Pick Up*\n`;
+      mensaje += `* Pick Up*\n`;
       mensaje += `   Recoger en: ${DIRECCION_PICKUP}\n\n`;
     }
 
     carrito.forEach((item, i) => {
       mensaje += `*${i + 1}. Burrito de ${item.nombre}* (x${item.cantidad})\n`;
       mensaje += item.esLowCarb
-        ? `   🌿 Low Carb (sin tortilla)\n`
+        ? `   Low Carb (sin tortilla)\n`
         : `   Base: arroz rojo, frijol, \n`;
 
       const salsas = Object.entries(item.salsas || {})

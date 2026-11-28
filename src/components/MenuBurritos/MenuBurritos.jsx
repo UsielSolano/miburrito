@@ -3,20 +3,20 @@ import { useCarrito } from '../../context/useCarrito';
 import './MenuBurritos.css';
 
 const burritos = [
-  { nombre: 'Pollo', precio: 95 },
-  { nombre: 'Arrachera', precio: 105 },
-  { nombre: 'Vegetariano', precio: 85 },
-  { nombre: 'Bistec', precio: 105 },
+  { nombre: 'Pollo', precio: 110 },
+  { nombre: 'Arrachera', precio: 130 },
+  { nombre: 'Adobada', precio: 120 },
+  { nombre: 'Natural', precio: 95 },
 ];
 
 const burritosLowCarb = [
-  { nombre: 'Pollo Low Carb', precio: 105 },
-  { nombre: 'Arrachera Low Carb', precio: 115 },
-  { nombre: 'Vegetariano Low Carb', precio: 95 },
-  { nombre: 'Bistec Low Carb', precio: 115 },
+  { nombre: 'Pollo ', precio: 110 },
+  { nombre: 'Arrachera ', precio: 130 },
+  { nombre: 'Adobada ', precio: 120 },
+  { nombre: 'Natural ', precio: 95 },
 ];
 
-const papas = [{ nombre: 'Papas Gajo 300g', precio: 75 }];
+const papas = [{ nombre: 'Papas Gajo', precio: 75 }];
 
 const MenuBurritos = ({ onAbrirCarrito }) => {
   const { carrito } = useCarrito();
@@ -50,9 +50,9 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
       {/* ───── PAPAS GAJO ───── */}
       <div className="papas-seccion">
         <div className="papas-header">
-          <h2>Papas Gajo </h2>
+          <h2>Para compartir</h2>
           <p className="menu-nota">
-            Papas gajo de 300 g · Puedes agregar proteína extra (+$10)
+            Papas gajo de 250 g (peso en crudo) · Puedes agregar proteína extra (+$15)
           </p>
         </div>
         <div className="menu-grid">

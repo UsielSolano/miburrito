@@ -22,6 +22,7 @@
   gap: 1.5rem;
   max-width: 1200px;
   margin: 0 auto 3rem;
+  justify-items: center; /* Centra las tarjetas dentro de sus celdas */
 }
 
 .btn-carrito-flotante {
@@ -58,14 +59,27 @@
   margin-bottom: 0.5rem;
 }
 
+/* PAPAS GAJO */
 .papas-seccion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   margin-top: 4rem;
   padding-top: 3rem;
   border-top: 3px dashed #f1c40f;
+  width: 100%;
 }
 
 .papas-header h2 {
   color: #d4a017;
   font-size: 2.2rem;
   margin-bottom: 0.5rem;
+}
+
+/* Grid específico para la sección de papas (para centrar la única tarjeta) */
+.papas-seccion .menu-grid {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }

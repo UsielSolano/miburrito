@@ -2,16 +2,30 @@ import { useState } from 'react';
 import { useCarrito } from '../../context/useCarrito';
 import './BurritoCard.css';
 
+// Asegúrate de tener estas imágenes en src/assets/papas/
+import cruda1 from '../../assets/papas/CRUDA1.webp';
+import cruda2 from '../../assets/papas/CRUDA2.webp';
+import cruda3 from '../../assets/papas/CRUDA3.webp';
+import horno1 from '../../assets/papas/HORNO1.webp';
+import horno2 from '../../assets/papas/HORNO2.webp';
+import horno3 from '../../assets/papas/HORNO3.webp';
+import horno4 from '../../assets/papas/HORNO4.webp';
+
 const EXTRAS_PROTEINA = ['Pollo', 'Arrachera', 'Adobada'];
 const SALSAS = ['Roja', 'Verde'];
 const ADEREZOS = ['Ranch', 'Chipotle'];
-const COSTO_EXTRA = 10;
+const COSTO_EXTRA = 15;
+
+const IMAGENES_PAPAS = [cruda1, cruda2, cruda3, horno1, horno2, horno3, horno4];
 
 const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   const { agregarAlCarrito } = useCarrito();
   const [modalAbierto, setModalAbierto] = useState(false);
   const [cantidad, setCantidad] = useState(1);
   const [extraProteina, setExtraProteina] = useState('');
+  
+  // Estado para el carrusel en la TARJETA
+  const [imgActual, setImgActual] = useState(0); 
 
   const [salsas, setSalsas] = useState({ Roja: 0, Verde: 0 });
   const [aderezos, setAderezos] = useState({ Ranch: 0, Chipotle: 0 });
@@ -58,7 +72,6 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   };
 
   const handleAgregar = () => {
-    // Salsas y aderezos obligatorios solo para burritos
     if (!esPapas) {
       if (totalSalsas === 0) {
         alert('Elige al menos 1 salsa');
@@ -96,6 +109,17 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
     if (cantidad > 1) setCantidad(cantidad - 1);
   };
 
+  // Handlers del carrusel
+  const nextImg = (e) => {
+    e.stopPropagation(); // Evita que se abra el modal si se le da clic a los botones
+    setImgActual((prev) => (prev + 1) % IMAGENES_PAPAS.length);
+  };
+  
+  const prevImg = (e) => {
+    e.stopPropagation();
+    setImgActual((prev) => (prev - 1 + IMAGENES_PAPAS.length) % IMAGENES_PAPAS.length);
+  };
+
   return (
     <>
       <div
@@ -103,12 +127,27 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           esPapas ? 'papas' : ''
         }`}
       >
-        {esLowCarb && <span className="badge-lowcarb">LOW CARB </span>}
+
         
+        {/* ── CARRUSEL EN LA TARJETA (SOLO PAPAS) ── */}
+        {esPapas && (
+          <div className="carrusel-card-container">
+            <img 
+              src={IMAGENES_PAPAS[imgActual]} 
+              alt="Papas Gajo" 
+              className="carrusel-card-img" 
+            />
+            <div className="carrusel-card-controles">
+              <button onClick={prevImg} className="carrusel-card-btn">❮</button>
+              <button onClick={nextImg} className="carrusel-card-btn">❯</button>
+            </div>
+          </div>
+        )}
+
         <h3>{esPapas ? burrito.nombre : `Burrito ${burrito.nombre}`}</h3>
         <p className="ingredientes">
           {esPapas
-            ? 'Papas gajo de 300 g · Puedes agregar proteína extra'
+            ? 'Papas gajo de 250 g (peso en crudo) · Puedes agregar proteína extra'
             : esLowCarb
             ? ' · Arroz rojo · Frijol · Queso'
             : 'Arroz rojo · Frijol ·  · Queso'}
@@ -120,11 +159,12 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
       {modalAbierto && (
         <div className="modal-overlay" onClick={() => setModalAbierto(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            
             <h3>{esPapas ? burrito.nombre : `Burrito ${burrito.nombre}`}</h3>
             {esLowCarb && (
               <p className="nota-lowcarb">Versión sin tortilla · LOW CARB 🥗</p>
             )}
-            {esPapas && <p className="nota-papas">🍟 Papas gajo de 300 g</p>}
+            {esPapas && <p className="nota-papas">🍟 Papas gajo de 250 g (en crudo)</p>}
 
             {/* SALSAS (solo burritos) */}
             {!esPapas && (
