@@ -3,13 +3,13 @@ import { useCarrito } from '../../context/useCarrito';
 import './BurritoCard.css';
 
 // Asegúrate de tener estas imágenes en src/assets/papas/
-import cruda1 from '../../assets/papas/CRUDA1.webp';
-import cruda2 from '../../assets/papas/CRUDA2.webp';
-import cruda3 from '../../assets/papas/CRUDA3.webp';
-import horno1 from '../../assets/papas/HORNO1.webp';
-import horno2 from '../../assets/papas/HORNO2.webp';
-import horno3 from '../../assets/papas/HORNO3.webp';
-import horno4 from '../../assets/papas/HORNO4.webp';
+import cruda1 from '../../assets/Papas/CRUDA1.webp';
+import cruda2 from '../../assets/Papas/CRUDA2.webp';
+import cruda3 from '../../assets/Papas/CRUDA3.webp';
+import horno1 from '../../assets/Papas/HORNO1.webp';
+import horno2 from '../../assets/Papas/HORNO2.webp';
+import horno3 from '../../assets/Papas/HORNO3.webp';
+import horno4 from '../../assets/Papas/HORNO4.webp';
 
 const EXTRAS_PROTEINA = ['Pollo', 'Arrachera', 'Adobada'];
 const SALSAS = ['Roja', 'Verde'];
