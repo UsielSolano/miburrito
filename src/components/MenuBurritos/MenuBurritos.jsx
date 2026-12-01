@@ -32,7 +32,7 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
 
       <h2>Menú de Burritos</h2>
       <p className="menu-nota">
-        Todos incluyen: arroz rojo y frijol · Salsas, aderezos y pico de gallo 
+        Todos incluyen: arroz rojo y frijol · Salsa y aderezo
       </p>
       <div className="menu-grid">
         {burritos.map((b, i) => (
@@ -44,7 +44,7 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
         <div className="lowcarb-header">
           <h2>Línea Low Carb </h2>
           <p className="menu-nota">
-            Sin tortilla · Lechuga, arroz rojo, frijol y jitomate · Salsas, aderezos y pico de gallo 
+            Sin tortilla · Lechuga, arroz rojo, frijol y jitomate · Salsa y aderezo 
           </p>
         </div>
         <div className="menu-grid">
