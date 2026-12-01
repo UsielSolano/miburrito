@@ -14,24 +14,32 @@
 .redes {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
   margin: 1.5rem 0;
   flex-wrap: wrap;
 }
 
 .redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: white;
   text-decoration: none;
-  font-size: 1.1rem;
-  transition: color 0.3s;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.redes a svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .redes a:hover {
   color: #ffb347;
+  transform: translateY(-3px);
 }
 
 .copyright {
   color: #aaa;
   font-size: 0.85rem;
   margin-top: 1rem;
-}
+} 
