@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useCarrito } from '../../context/useCarrito';
 import './BurritoCard.css';
 
-// Asegúrate de tener estas imágenes en src/assets/papas/
 import cruda1 from '../../assets/Papas/CRUDA1.webp';
 import cruda2 from '../../assets/Papas/CRUDA2.webp';
 import cruda3 from '../../assets/Papas/CRUDA3.webp';
@@ -70,7 +69,6 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   };
 
   const handleAgregar = () => {
-    // Ahora validamos salsa y aderezo TAMBIÉN para las papas
     if (totalSalsas === 0) {
       alert('Elige al menos 1 salsa');
       return;
@@ -123,7 +121,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           esPapas ? 'papas' : ''
         }`}
       >
-        
+        {esLowCarb && <span className="badge-lowcarb">LOW CARB </span>}
         
         {/* CARRUSEL EN LA TARJETA (SOLO PAPAS) */}
         {esPapas && (
@@ -148,7 +146,17 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
             ? ' · Arroz rojo · Frijol · Queso'
             : 'Arroz rojo · Frijol ·  · Queso'}
         </p>
-        <p className="precio">${burrito.precio}</p>
+        
+        {/* PRECIOS (CON DESCUENTO SI APLICA) */}
+        <div className="precio-container">
+          {burrito.precioOriginal && (
+            <span className="precio-tachado">${burrito.precioOriginal}</span>
+          )}
+          <p className="precio" style={burrito.precioOriginal ? { color: '#e74c3c' } : {}}>
+            ${burrito.precio}
+          </p>
+        </div>
+
         <button onClick={() => setModalAbierto(true)}>Personalizar</button>
       </div>
 
@@ -162,7 +170,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
             )}
             {esPapas && <p className="nota-papas">Papas gajo de 250 g (en crudo)</p>}
 
-            {/* SALSAS (Ahora visible para burritos Y papas) */}
+            {/* SALSAS */}
             <div className="opcion-grupo">
               <p className="opcion-titulo">
                 Salsas <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
@@ -179,7 +187,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
               ))}
             </div>
 
-            {/* ADEREZOS (Ahora visible para burritos Y papas) */}
+            {/* ADEREZOS */}
             <div className="opcion-grupo">
               <p className="opcion-titulo">
                 Aderezos <small>(1 gratis · cada extra +${COSTO_EXTRA})</small>
@@ -196,7 +204,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
               ))}
             </div>
 
-            {/* PICO DE GALLO (Se mantiene exclusivo de burritos. Quita el !esPapas si lo quieres en papas) */}
+            {/* PICO DE GALLO */}
             {!esPapas && (
               <div className="opcion-grupo">
                 <p className="opcion-titulo">
@@ -213,7 +221,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
               </div>
             )}
 
-            {/* EXTRA PROTEÍNA (burritos y papas) */}
+            {/* EXTRA PROTEÍNA */}
             <div className="extra-select">
               <label>Ingrediente extra (+${COSTO_EXTRA}):</label>
               <select

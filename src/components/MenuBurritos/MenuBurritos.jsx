@@ -2,30 +2,37 @@ import BurritoCard from '../BurritoCard/BurritoCard';
 import { useCarrito } from '../../context/useCarrito';
 import './MenuBurritos.css';
 
+// Le restamos $20 al precio original
 const burritos = [
-  { nombre: 'Pollo', precio: 110 },
-  { nombre: 'Arrachera', precio: 130 },
-  { nombre: 'Adobada', precio: 120 },
-  { nombre: 'Natural', precio: 95 },
+  { nombre: 'Pollo', precio: 90, precioOriginal: 110 },
+  { nombre: 'Arrachera', precio: 110, precioOriginal: 130 },
+  { nombre: 'Adobada', precio: 100, precioOriginal: 120 },
+  { nombre: 'Natural', precio: 75, precioOriginal: 95 },
 ];
 
 const burritosLowCarb = [
-  { nombre: 'Pollo ', precio: 110 },
-  { nombre: 'Arrachera ', precio: 130 },
-  { nombre: 'Adobada ', precio: 120 },
-  { nombre: 'Natural ', precio: 95 },
+  { nombre: 'Pollo ', precio: 90, precioOriginal: 110 },
+  { nombre: 'Arrachera ', precio: 110, precioOriginal: 130 },
+  { nombre: 'Adobada ', precio: 100, precioOriginal: 120 },
+  { nombre: 'Natural ', precio: 75, precioOriginal: 95 },
 ];
 
-const papas = [{ nombre: 'Papas Gajo', precio: 85 }];
+const papas = [{ nombre: 'Papas Gajo', precio: 85 }]; // Las papas se quedan igual
 
 const MenuBurritos = ({ onAbrirCarrito }) => {
   const { carrito } = useCarrito();
 
   return (
     <section className="menu-section" id="menu">
+      {/* BANNER DE PROMOCIÓN */}
+      <div className="promo-banner">
+        <h2>🔥 SÚPER PROMOCIÓN 🔥</h2>
+        <p>¡Todos los burritos con descuento de apertura!</p>
+      </div>
+
       <h2>Menú de Burritos</h2>
       <p className="menu-nota">
-        Todos incluyen: arroz rojo y frijol · Salsas, aderezos y pico de gallo (1 de cada uno gratis)
+        Todos incluyen: arroz rojo y frijol · Salsas, aderezos y pico de gallo 
       </p>
       <div className="menu-grid">
         {burritos.map((b, i) => (
@@ -37,7 +44,7 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
         <div className="lowcarb-header">
           <h2>Línea Low Carb </h2>
           <p className="menu-nota">
-            Sin tortilla · Lechuga, arroz rojo, frijol y jitomate · Salsas, aderezos y pico de gallo (1 de cada uno gratis)
+            Sin tortilla · Lechuga, arroz rojo, frijol y jitomate · Salsas, aderezos y pico de gallo 
           </p>
         </div>
         <div className="menu-grid">

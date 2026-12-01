@@ -350,3 +350,51 @@
   background: rgba(0, 0, 0, 0.9);
   transform: scale(1.1);
 }
+/* ── PRECIOS TACHADOS ── */
+.precio-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.precio-container .precio {
+  margin-bottom: 0; /* Quitamos el margen por defecto */
+}
+
+.precio-tachado {
+  font-size: 1.1rem;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: bold;
+}
+
+/* ── BANNER DE PROMOCIÓN ── */
+.promo-banner {
+  background: #e74c3c;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 0 auto 2rem auto;
+  max-width: 600px;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+  animation: pulse 2s infinite;
+}
+
+.promo-banner h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.promo-banner p {
+  margin: 0.5rem 0 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}

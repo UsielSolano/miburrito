@@ -1,11 +1,12 @@
 .hero {
   height: 60vh;
   background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-    url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600') center/cover;
+    url('../../assets/Papas/Background.jpeg') center/cover;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+ border: #ffb347 3px solid;
   color: white;
 }
 

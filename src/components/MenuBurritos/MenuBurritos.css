@@ -1,7 +1,8 @@
 .menu-section {
   padding: 4rem 2rem;
   text-align: center;
-  background: #fff;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('../../assets/Papas/Background.jpeg') center/cover;
 }
 
 .menu-section > h2 {
@@ -11,7 +12,7 @@
 }
 
 .menu-nota {
-  color: #888;
+  color: #ffffff;
   font-style: italic;
   margin-bottom: 2rem;
 }
