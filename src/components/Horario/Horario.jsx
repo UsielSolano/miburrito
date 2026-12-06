@@ -1,10 +1,31 @@
 import { useEffect, useState } from 'react';
 import './Horario.css';
 
+// ⚙️ CONFIGURACIÓN DEL HORARIO (AJUSTA AQUÍ)
+// 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+const DIAS_ABIERTOS = [6, 0, 1, 2]; // Sábado, Domingo, Lunes, Martes
+const HORA_APERTURA = { h: 16, m: 0 }; // 16:00
+const HORA_CIERRE = { h: 20, m: 30 };  // 20:30
 
-const DIAS_ABIERTOS = [4, 5, 6]; 
-const HORA_APERTURA = { h: 17, m: 0 }; 
-const HORA_CIERRE = { h: 20, m: 30 }; 
+// Nombres de los días para mostrar
+const NOMBRES_DIAS = {
+  0: 'Domingo',
+  1: 'Lunes',
+  2: 'Martes',
+  3: 'Miércoles',
+  4: 'Jueves',
+  5: 'Viernes',
+  6: 'Sábado',
+};
+
+// Formatea la hora al estilo "16:00"
+const formatearHora = (hora) => {
+  const h = hora.h.toString().padStart(2, '0');
+  const m = hora.m.toString().padStart(2, '0');
+  return `${h}:${m}`;
+};
+
+const HORARIO_TEXTO = `${formatearHora(HORA_APERTURA)} – ${formatearHora(HORA_CIERRE)}`;
 
 const getFechaColima = () => {
   const ahora = new Date();
@@ -39,7 +60,7 @@ const Horario = ({ variante = 'inline' }) => {
       <div className={`horario-badge ${abierto ? 'abierto' : 'cerrado'}`}>
         <span className="horario-dot" />
         <span className="horario-estado">{abierto ? 'ABIERTO' : 'CERRADO'}</span>
-        <span className="horario-horario">Jue · Vie · Sáb · 17:00 – 20:30</span>
+        <span className="horario-horario">{HORARIO_TEXTO}</span>
       </div>
     );
   }
@@ -56,15 +77,12 @@ const Horario = ({ variante = 'inline' }) => {
           : 'Vuelve en nuestro horario de atención:'}
       </p>
       <ul className="horario-lista">
-        <li>
-          <strong>Jueves</strong> · 17:00 – 20:30
-        </li>
-        <li>
-          <strong>Viernes</strong> · 17:00 – 20:30
-        </li>
-        <li>
-          <strong>Sábado</strong> · 17:00 – 20:30
-        </li>
+        {/* Se genera dinámicamente basado en DIAS_ABIERTOS */}
+        {DIAS_ABIERTOS.map((dia) => (
+          <li key={dia}>
+            <strong>{NOMBRES_DIAS[dia]}</strong> · {HORARIO_TEXTO}
+          </li>
+        ))}
       </ul>
     </div>
   );

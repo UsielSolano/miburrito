@@ -142,9 +142,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
         <p className="ingredientes">
           {esPapas
             ? 'Papas gajo de 250 g (peso en crudo) · Puedes agregar proteína extra'
-            : esLowCarb
-            ? ' · Arroz rojo · Frijol · Queso'
-            : 'Arroz rojo · Frijol ·  · Queso'}
+            : `Carne de ${burrito.proteina} · Arroz rojo · Frijol · Queso`}
         </p>
         
         {/* PRECIOS (CON DESCUENTO SI APLICA) */}
