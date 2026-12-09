@@ -4,7 +4,7 @@ import './Horario.css';
 // ⚙️ CONFIGURACIÓN DEL HORARIO (AJUSTA AQUÍ)
 // 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
 const DIAS_ABIERTOS = [6, 0, 1, 2]; // Sábado, Domingo, Lunes, Martes
-const HORA_APERTURA = { h: 16, m: 0 }; // 16:00
+const HORA_APERTURA = { h: 12, m: 0 }; // 16:00
 const HORA_CIERRE = { h: 20, m: 30 };  // 20:30
 
 // Nombres de los días para mostrar

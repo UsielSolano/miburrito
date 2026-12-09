@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useCarrito } from '../../context/useCarrito';
-import { buscarZona } from '../../utils/calcularEnvio';
+import { ZONAS_ENVIO } from '../../data/zonasEnvio'; // Importación directa de tus datos
 import Horario from '../Horario/Horario';
 import './CarritoModal.css';
 
@@ -15,21 +15,16 @@ const DATOS_TRANSFERENCIA = {
 
 const formatearOpciones = (item) => {
   const partes = [];
-
   if (item.extraProteina) partes.push(`Extra ${item.extraProteina}`);
-
   const salsas = Object.entries(item.salsas || {})
     .filter(([, n]) => n > 0)
     .map(([s, n]) => (n > 1 ? `${s} x${n}` : s));
   if (salsas.length) partes.push(`Salsa: ${salsas.join(', ')}`);
-
   const aderezos = Object.entries(item.aderezos || {})
     .filter(([, n]) => n > 0)
     .map(([a, n]) => (n > 1 ? `${a} x${n}` : a));
   if (aderezos.length) partes.push(`Aderezo: ${aderezos.join(', ')}`);
-
   if (item.picoDeGallo > 0) partes.push(`Pico de gallo x${item.picoDeGallo}`);
-
   return partes.join(' · ');
 };
 
@@ -49,19 +44,34 @@ const CarritoModal = ({ onCerrar }) => {
 
   const esEnvio = tipoEntrega === 'envio';
 
-  // 🔥 Cálculo dinámico de envío basado en CP + Colonia
-  const zonaInfo = buscarZona(formEnvio.cp, formEnvio.colonia);
-  const costoEnvio = esEnvio ? zonaInfo?.costo ?? null : 0;
+  // 🔥 Buscamos las colonias del CP ingresado
+  const coloniasDisponibles = ZONAS_ENVIO.filter(
+    (z) => z.cp === formEnvio.cp
+  ).sort((a, b) => a.colonia.localeCompare(b.colonia));
+
+  // 🔥 Buscamos los datos exactos de la colonia seleccionada
+  const zonaSeleccionada = ZONAS_ENVIO.find(
+    (z) => z.cp === formEnvio.cp && z.colonia === formEnvio.colonia
+  );
+
+  const costoEnvio = esEnvio ? (zonaSeleccionada ? zonaSeleccionada.costo : null) : 0;
   const envioValido = !esEnvio || costoEnvio !== null;
   const totalConEnvio = total + (envioValido ? costoEnvio || 0 : 0);
 
-  // 💵 Cambio para pago en efectivo
   const montoPagoCon = parseFloat(pagoCon) || 0;
   const cambio = montoPagoCon > 0 ? montoPagoCon - totalConEnvio : 0;
   const cambioValido = montoPagoCon >= totalConEnvio;
 
   const handleChangeForm = (campo, valor) => {
-    setFormEnvio((prev) => ({ ...prev, [campo]: valor }));
+    setFormEnvio((prev) => {
+      const nuevoForm = { ...prev, [campo]: valor };
+      // Si cambia el CP, borramos la colonia para evitar errores
+      if (campo === 'cp' && valor !== prev.cp) {
+        nuevoForm.colonia = '';
+      }
+      return nuevoForm;
+    });
+
     if (errores[campo]) {
       setErrores((prev) => ({ ...prev, [campo]: '' }));
     }
@@ -95,39 +105,18 @@ const CarritoModal = ({ onCerrar }) => {
   };
 
   const hacerPedido = () => {
-    if (!tipoEntrega) {
-      alert('Por favor selecciona Envío a domicilio o Pick Up');
-      return;
-    }
-    if (!tipoPago) {
-      alert('Por favor selecciona un tipo de pago');
-      return;
-    }
-    if (carrito.length === 0) {
-      alert('Tu carrito está vacío');
-      return;
-    }
+    if (!tipoEntrega) return alert('Por favor selecciona Envío a domicilio o Pick Up');
+    if (!tipoPago) return alert('Por favor selecciona un tipo de pago');
+    if (carrito.length === 0) return alert('Tu carrito está vacío');
+
     if (esEnvio) {
-      if (!validarFormulario()) {
-        alert('Completa todos los campos de la dirección de envío');
-        return;
-      }
-      if (costoEnvio === null) {
-        alert(
-          'No tenemos cobertura para ese CP/Colonia. Revisa los datos o contáctanos por WhatsApp.'
-        );
-        return;
-      }
+      if (!validarFormulario()) return alert('Completa todos los campos de la dirección de envío');
+      if (costoEnvio === null) return alert('No tenemos cobertura para ese CP/Colonia.');
     }
+
     if (tipoPago === 'efectivo') {
-      if (!pagoCon.trim()) {
-        alert('Indica con cuánto pagarás');
-        return;
-      }
-      if (!cambioValido) {
-        alert('El monto con el que pagas debe ser mayor o igual al total');
-        return;
-      }
+      if (!pagoCon.trim()) return alert('Indica con cuánto pagarás');
+      if (!cambioValido) return alert('El monto con el que pagas debe ser mayor o igual al total');
     }
 
     let mensaje = '* PEDIDO - BÜRRITÜS *\n\n';
@@ -137,64 +126,40 @@ const CarritoModal = ({ onCerrar }) => {
       mensaje += `   Dirección: Calle ${formEnvio.calle} #${formEnvio.numero}\n`;
       mensaje += `   Colonia: ${formEnvio.colonia}\n`;
       mensaje += `   CP: ${formEnvio.cp}\n`;
-      if (zonaInfo) {
-        mensaje += `   Zona: ${zonaInfo.zona} (${zonaInfo.distancia} km)\n`;
+      if (zonaSeleccionada) {
+        mensaje += `   Zona: ${zonaSeleccionada.zona} (Distancia: ${zonaSeleccionada.distancia} km)\n`;
       }
       mensaje += `\n`;
     } else {
-      mensaje += `* Pick Up*\n`;
-      mensaje += `   Recoger en: ${DIRECCION_PICKUP}\n\n`;
+      mensaje += `* Pick Up*\n   Recoger en: ${DIRECCION_PICKUP}\n\n`;
     }
 
     carrito.forEach((item, i) => {
       mensaje += `*${i + 1}. Burrito de ${item.nombre}* (x${item.cantidad})\n`;
-      mensaje += item.esLowCarb
-        ? `   Low Carb (sin tortilla)\n`
-        : `   Base: arroz rojo, frijol, \n`;
-
-      const salsas = Object.entries(item.salsas || {})
-        .filter(([, n]) => n > 0)
-        .map(([s, n]) => (n > 1 ? `${s} x${n}` : s))
-        .join(', ');
+      mensaje += item.esLowCarb ? `   Low Carb (sin tortilla)\n` : `   Base: arroz rojo, frijol\n`;
+      const salsas = Object.entries(item.salsas || {}).filter(([, n]) => n > 0).map(([s, n]) => (n > 1 ? `${s} x${n}` : s)).join(', ');
       if (salsas) mensaje += `   + Salsa: ${salsas}\n`;
-
-      const aderezos = Object.entries(item.aderezos || {})
-        .filter(([, n]) => n > 0)
-        .map(([a, n]) => (n > 1 ? `${a} x${n}` : a))
-        .join(', ');
+      const aderezos = Object.entries(item.aderezos || {}).filter(([, n]) => n > 0).map(([a, n]) => (n > 1 ? `${a} x${n}` : a)).join(', ');
       if (aderezos) mensaje += `   + Aderezo: ${aderezos}\n`;
-
-      if (item.picoDeGallo > 0)
-        mensaje += `   + Pico de gallo x${item.picoDeGallo}\n`;
-      if (item.extraProteina)
-        mensaje += `   + Extra: ${item.extraProteina} (+$10)\n`;
-
+      if (item.picoDeGallo > 0) mensaje += `   + Pico de gallo x${item.picoDeGallo}\n`;
+      if (item.extraProteina) mensaje += `   + Extra: ${item.extraProteina} (+$15)\n`;
       mensaje += `   Subtotal: $${item.precioTotal}\n\n`;
     });
 
     mensaje += `*Subtotal:* $${total}\n`;
     if (esEnvio) {
-      mensaje += `*Envío:* $${costoEnvio}\n`;
-      mensaje += `*TOTAL A PAGAR:* $${totalConEnvio}\n\n`;
+      mensaje += `*Envío:* $${costoEnvio}\n*TOTAL A PAGAR:* $${totalConEnvio}\n\n`;
     } else {
       mensaje += `*TOTAL A PAGAR:* $${total} (Pick Up)\n\n`;
     }
 
     if (tipoPago === 'transferencia') {
-      mensaje += `*Método de pago:* Transferencia\n`;
-      mensaje += `   CLABE: ${DATOS_TRANSFERENCIA.clabe}\n`;
-      mensaje += `   Beneficiario: ${DATOS_TRANSFERENCIA.beneficiario}\n`;
-      mensaje += `   Institución: ${DATOS_TRANSFERENCIA.institucion}\n`;
-      mensaje += `   (Enviar comprobante por este mismo chat)`;
+      mensaje += `*Método de pago:* Transferencia\n   CLABE: ${DATOS_TRANSFERENCIA.clabe}\n   Beneficiario: ${DATOS_TRANSFERENCIA.beneficiario}\n   Institución: ${DATOS_TRANSFERENCIA.institucion}\n   (Enviar comprobante por este mismo chat)`;
     } else {
-      mensaje += `*Método de pago:* Efectivo\n`;
-      mensaje += `   Paga con: $${montoPagoCon.toFixed(2)}\n`;
-      mensaje += `   Cambio: $${cambio.toFixed(2)}`;
+      mensaje += `*Método de pago:* Efectivo\n   Paga con: $${montoPagoCon.toFixed(2)}\n   Cambio: $${cambio.toFixed(2)}`;
     }
 
-    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
-      mensaje
-    )}`;
+    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
     window.open(url, '_blank');
     vaciarCarrito();
     onCerrar();
@@ -205,9 +170,7 @@ const CarritoModal = ({ onCerrar }) => {
       <div className="carrito-modal" onClick={(e) => e.stopPropagation()}>
         <div className="carrito-header">
           <h2>🛒 Tu Pedido</h2>
-          <button className="btn-cerrar" onClick={onCerrar}>
-            ✕
-          </button>
+          <button className="btn-cerrar" onClick={onCerrar}>✕</button>
         </div>
 
         <Horario />
@@ -220,21 +183,15 @@ const CarritoModal = ({ onCerrar }) => {
               {carrito.map((item) => (
                 <div key={item.id} className="carrito-item">
                   <div>
-                    <strong>
-                      Burrito de {item.nombre} (x{item.cantidad})
-                    </strong>
+                    <strong>Burrito de {item.nombre} (x{item.cantidad})</strong>
                     <p className="item-detalle">
-                      {item.esLowCarb
-                        ? 'Low Carb (sin tortilla)'
-                        : 'Arroz rojo · Frijol · '}
+                      {item.esLowCarb ? 'Low Carb (sin tortilla)' : 'Arroz rojo · Frijol'}
                     </p>
                     <p className="item-detalle">{formatearOpciones(item)}</p>
                   </div>
                   <div className="item-precio">
                     <span>${item.precioTotal}</span>
-                    <button onClick={() => eliminarDelCarrito(item.id)}>
-                      🗑️
-                    </button>
+                    <button onClick={() => eliminarDelCarrito(item.id)}>🗑️</button>
                   </div>
                 </div>
               ))}
@@ -244,23 +201,11 @@ const CarritoModal = ({ onCerrar }) => {
               <h3>Método de entrega</h3>
               <div className="pago-opciones">
                 <label className={tipoEntrega === 'envio' ? 'activo' : ''}>
-                  <input
-                    type="radio"
-                    name="entrega"
-                    value="envio"
-                    checked={tipoEntrega === 'envio'}
-                    onChange={(e) => setTipoEntrega(e.target.value)}
-                  />
+                  <input type="radio" name="entrega" value="envio" checked={tipoEntrega === 'envio'} onChange={(e) => setTipoEntrega(e.target.value)} />
                   🚚 Envío a domicilio
                 </label>
                 <label className={tipoEntrega === 'pickup' ? 'activo' : ''}>
-                  <input
-                    type="radio"
-                    name="entrega"
-                    value="pickup"
-                    checked={tipoEntrega === 'pickup'}
-                    onChange={(e) => setTipoEntrega(e.target.value)}
-                  />
+                  <input type="radio" name="entrega" value="pickup" checked={tipoEntrega === 'pickup'} onChange={(e) => setTipoEntrega(e.target.value)} />
                   🏪 Pick Up
                 </label>
               </div>
@@ -268,10 +213,7 @@ const CarritoModal = ({ onCerrar }) => {
 
             {esEnvio && (
               <div className="form-envio">
-                <p className="form-envio-info">
-                  📍 También puedes recoger en:{' '}
-                  <strong>{DIRECCION_PICKUP}</strong>
-                </p>
+                <p className="form-envio-info">📍 También puedes recoger en: <strong>{DIRECCION_PICKUP}</strong></p>
 
                 <div className="form-grupo">
                   <label>CP *</label>
@@ -279,27 +221,41 @@ const CarritoModal = ({ onCerrar }) => {
                     type="text"
                     inputMode="numeric"
                     value={formEnvio.cp}
-                    onChange={(e) =>
-                      handleChangeForm('cp', e.target.value.replace(/\D/g, ''))
-                    }
+                    onChange={(e) => handleChangeForm('cp', e.target.value.replace(/\D/g, ''))}
                     placeholder="Ej. 28989"
                     maxLength={5}
                     className={errores.cp ? 'error' : ''}
                   />
-                  {errores.cp && (
-                    <span className="error-msg">{errores.cp}</span>
-                  )}
+                  {errores.cp && <span className="error-msg">{errores.cp}</span>}
                 </div>
 
                 <div className="form-grupo">
                   <label>Colonia *</label>
+
                   <input
                     type="text"
+                    list="colonias-disponibles"
                     value={formEnvio.colonia}
                     onChange={(e) => handleChangeForm('colonia', e.target.value)}
-                    placeholder="Ej. Montellano"
+                    placeholder={
+                      formEnvio.cp.length === 5
+                        ? "Escribe tu colonia"
+                        : "Primero ingresa tu CP"
+                    }
+                    disabled={formEnvio.cp.length !== 5}
                     className={errores.colonia ? 'error' : ''}
+                    autoComplete="off"
                   />
+
+                  {/* Datalist con las opciones disponibles */}
+                  <datalist id="colonias-disponibles">
+                    {coloniasDisponibles.map((z) => (
+                      <option key={z.colonia} value={z.colonia}>
+                        {z.colonia} — Envío: ${z.costo}
+                      </option>
+                    ))}
+                  </datalist>
+
                   {errores.colonia && (
                     <span className="error-msg">{errores.colonia}</span>
                   )}
@@ -315,9 +271,7 @@ const CarritoModal = ({ onCerrar }) => {
                       placeholder="Ej. Castilla"
                       className={errores.calle ? 'error' : ''}
                     />
-                    {errores.calle && (
-                      <span className="error-msg">{errores.calle}</span>
-                    )}
+                    {errores.calle && <span className="error-msg">{errores.calle}</span>}
                   </div>
 
                   <div className="form-grupo">
@@ -325,39 +279,23 @@ const CarritoModal = ({ onCerrar }) => {
                     <input
                       type="text"
                       value={formEnvio.numero}
-                      onChange={(e) =>
-                        handleChangeForm('numero', e.target.value)
-                      }
+                      onChange={(e) => handleChangeForm('numero', e.target.value)}
                       placeholder="Ej. 1383"
                       className={errores.numero ? 'error' : ''}
                     />
-                    {errores.numero && (
-                      <span className="error-msg">{errores.numero}</span>
-                    )}
+                    {errores.numero && <span className="error-msg">{errores.numero}</span>}
                   </div>
                 </div>
 
                 {formEnvio.cp.length === 5 && formEnvio.colonia.trim() && (
-                  <div
-                    className={`envio-calculado ${
-                      costoEnvio === null ? 'envio-error' : ''
-                    }`}
-                  >
+                  <div className={`envio-calculado ${costoEnvio === null ? 'envio-error' : ''}`}>
                     {costoEnvio !== null ? (
                       <>
-                        <p>
-                          ✅ Cobertura confirmada ·{' '}
-                          <strong>{zonaInfo.zona}</strong>
-                        </p>
-                        <p>
-                          Costo de envío: <strong>${costoEnvio}</strong>
-                        </p>
+                        <p>✅ Cobertura confirmada {zonaSeleccionada.zona}</p>
+                        <p>Costo de envío: <strong>${costoEnvio}</strong></p>
                       </>
                     ) : (
-                      <p>
-                        ❌ No tenemos cobertura para ese CP/Colonia. Contáctanos
-                        por WhatsApp.
-                      </p>
+                      <p>❌ No tenemos cobertura para ese CP/Colonia. Contáctanos por WhatsApp.</p>
                     )}
                   </div>
                 )}
@@ -379,9 +317,7 @@ const CarritoModal = ({ onCerrar }) => {
               {esEnvio && (
                 <div className="resumen-linea">
                   <span>Costo de envío:</span>
-                  <span>
-                    {costoEnvio !== null ? `$${costoEnvio}` : 'No disponible'}
-                  </span>
+                  <span>{costoEnvio !== null ? `$${costoEnvio}` : 'No disponible'}</span>
                 </div>
               )}
               <div className="resumen-linea total">
@@ -394,70 +330,36 @@ const CarritoModal = ({ onCerrar }) => {
               <h3>Método de pago</h3>
               <div className="pago-opciones">
                 <label className={tipoPago === 'transferencia' ? 'activo' : ''}>
-                  <input
-                    type="radio"
-                    name="pago"
-                    value="transferencia"
-                    checked={tipoPago === 'transferencia'}
-                    onChange={(e) => setTipoPago(e.target.value)}
-                  />
+                  <input type="radio" name="pago" value="transferencia" checked={tipoPago === 'transferencia'} onChange={(e) => setTipoPago(e.target.value)} />
                   💳 Transferencia
                 </label>
                 <label className={tipoPago === 'efectivo' ? 'activo' : ''}>
-                  <input
-                    type="radio"
-                    name="pago"
-                    value="efectivo"
-                    checked={tipoPago === 'efectivo'}
-                    onChange={(e) => setTipoPago(e.target.value)}
-                  />
+                  <input type="radio" name="pago" value="efectivo" checked={tipoPago === 'efectivo'} onChange={(e) => setTipoPago(e.target.value)} />
                   💵 Efectivo
                 </label>
               </div>
 
               {tipoPago === 'transferencia' && (
                 <div className="pago-detalle pago-transferencia">
-                  <p className="pago-detalle-titulo">
-                    Transfiere a la siguiente cuenta:
-                  </p>
-
+                  <p className="pago-detalle-titulo">Transfiere a la siguiente cuenta:</p>
                   <div className="clabe-fila">
                     <div>
                       <span className="clabe-label">CLABE</span>
-                      <p className="clabe-valor">
-                        {DATOS_TRANSFERENCIA.clabe}
-                      </p>
+                      <p className="clabe-valor">{DATOS_TRANSFERENCIA.clabe}</p>
                     </div>
-                    <button
-                      type="button"
-                      className="btn-copiar"
-                      onClick={copiarClabe}
-                      title="Copiar CLABE"
-                    >
+                    <button type="button" className="btn-copiar" onClick={copiarClabe} title="Copiar CLABE">
                       {copiado ? '✓ Copiado' : '📋 Copiar'}
                     </button>
                   </div>
-
-                  <p className="pago-dato">
-                    <strong>Beneficiario:</strong>{' '}
-                    {DATOS_TRANSFERENCIA.beneficiario}
-                  </p>
-                  <p className="pago-dato">
-                    <strong>Institución:</strong>{' '}
-                    {DATOS_TRANSFERENCIA.institucion}
-                  </p>
-
-                  <p className="pago-aviso">
-                    📌 Envía tu comprobante por WhatsApp al confirmar el pedido.
-                  </p>
+                  <p className="pago-dato"><strong>Beneficiario:</strong> {DATOS_TRANSFERENCIA.beneficiario}</p>
+                  <p className="pago-dato"><strong>Institución:</strong> {DATOS_TRANSFERENCIA.institucion}</p>
+                  <p className="pago-aviso">📌 Envía tu comprobante por WhatsApp al confirmar el pedido.</p>
                 </div>
               )}
 
               {tipoPago === 'efectivo' && (
                 <div className="pago-detalle pago-efectivo">
-                  <label className="efectivo-label">
-                    ¿Con cuánto vas a pagar? *
-                  </label>
+                  <label className="efectivo-label">¿Con cuánto vas a pagar? *</label>
                   <input
                     type="number"
                     inputMode="decimal"
@@ -468,23 +370,12 @@ const CarritoModal = ({ onCerrar }) => {
                     placeholder={`Ej. ${Math.ceil(totalConEnvio / 50) * 50}`}
                     className="efectivo-input"
                   />
-
                   {montoPagoCon > 0 && (
-                    <div
-                      className={`cambio-info ${
-                        cambioValido ? '' : 'cambio-error'
-                      }`}
-                    >
+                    <div className={`cambio-info ${cambioValido ? '' : 'cambio-error'}`}>
                       {cambioValido ? (
-                        <p>
-                          💰 Cambio que se te dará es de:{' '}
-                          <strong>${cambio.toFixed(2)}</strong>
-                        </p>
+                        <p>💰 Cambio que se te dará es de: <strong>${cambio.toFixed(2)}</strong></p>
                       ) : (
-                        <p>
-                          ⚠️ El monto debe ser mayor o igual al total ($
-                          {totalConEnvio})
-                        </p>
+                        <p>⚠️ El monto debe ser mayor o igual al total (${totalConEnvio})</p>
                       )}
                     </div>
                   )}
