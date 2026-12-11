@@ -17,11 +17,12 @@ const COSTO_EXTRA = 15;
 
 const IMAGENES_PAPAS = [cruda1, cruda2, cruda3, horno1, horno2, horno3, horno4];
 
-const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
+const BurritoCard = ({ burrito, esPapas = false }) => {
   const { agregarAlCarrito } = useCarrito();
   const [modalAbierto, setModalAbierto] = useState(false);
   const [cantidad, setCantidad] = useState(1);
   const [extraProteina, setExtraProteina] = useState('');
+  const [esLowCarb, setEsLowCarb] = useState(false); // NUEVO ESTADO
   const [imgActual, setImgActual] = useState(0);
 
   const [salsas, setSalsas] = useState({ Roja: 0, Verde: 0 });
@@ -41,8 +42,11 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   const costoExtraPico = picoDeMas * COSTO_EXTRA;
   const costoExtraProteina = extraProteina ? COSTO_EXTRA : 0;
 
+  // Si decides cobrar extra por low carb, agrégalo aquí:
+  // const costoLowCarb = esLowCarb ? 15 : 0;
+
   const costoExtrasPorUnidad =
-    costoExtraSalsas + costoExtraAderezos + costoExtraPico + costoExtraProteina;
+    costoExtraSalsas + costoExtraAderezos + costoExtraPico + costoExtraProteina; // + costoLowCarb
 
   const precioUnitario = burrito.precio + costoExtrasPorUnidad;
   const precioTotal = precioUnitario * cantidad;
@@ -63,6 +67,7 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
   const resetModal = () => {
     setCantidad(1);
     setExtraProteina('');
+    setEsLowCarb(false);
     setSalsas({ Roja: 0, Verde: 0 });
     setAderezos({ Ranch: 0, Chipotle: 0 });
     setPicoDeGallo(0);
@@ -121,7 +126,6 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           esPapas ? 'papas' : ''
         }`}
       >
-        {esLowCarb && <span className="badge-lowcarb">LOW CARB </span>}
         
         {/* CARRUSEL EN LA TARJETA (SOLO PAPAS) */}
         {esPapas && (
@@ -163,8 +167,20 @@ const BurritoCard = ({ burrito, esLowCarb = false, esPapas = false }) => {
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             
             <h3>{esPapas ? burrito.nombre : `Burrito ${burrito.nombre}`}</h3>
+            
+            {/* BOTÓN DE LOW CARB (SOLO BURRITOS) */}
+            {!esPapas && (
+              <button 
+                type="button"
+                className={`btn-lowcarb-toggle ${esLowCarb ? 'activo' : ''}`}
+                onClick={() => setEsLowCarb(!esLowCarb)}
+              >
+                {esLowCarb ? '✅ Modo Low Carb Activado (Sin tortilla)' : '🌿 Hacer Low Carb (Sin tortilla)'}
+              </button>
+            )}
+
             {esLowCarb && (
-              <p className="nota-lowcarb">Versión sin tortilla · LOW CARB 🥗</p>
+              <p className="nota-lowcarb">Se cambiará la tortilla por lechuga y se quitará el queso.</p>
             )}
             {esPapas && <p className="nota-papas">Papas gajo de 250 g (en crudo)</p>}
 

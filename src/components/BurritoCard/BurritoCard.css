@@ -1,7 +1,7 @@
 .burrito-card {
-  width: 100%; /* Ocupa todo el ancho de su celda en el grid */
-  max-width: 350px; /* Evita que se vea gigante si está sola */
-  margin: 0 auto; /* Centra la tarjeta si su celda es más grande */
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
   background: #fff8f0;
   border: 2px solid #ffb347;
   border-radius: 16px;
@@ -27,13 +27,6 @@
   margin-bottom: 0.75rem;
 }
 
-.burrito-card .precio {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #27ae60;
-  margin-bottom: 1rem;
-}
-
 .burrito-card button {
   background: #b03a2e;
   color: white;
@@ -43,34 +36,106 @@
   cursor: pointer;
   font-size: 0.95rem;
   transition: background 0.3s;
+  margin-top: auto; /* Empuja el botón hacia abajo */
 }
 
 .burrito-card button:hover {
   background: #872d24;
 }
 
-.burrito-card.lowcarb {
-  border-color: #a8e063;
-  background: #f2fce8;
+/* ── PRECIOS TACHADOS ── */
+.precio-container {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 1rem;
 }
 
-.burrito-card.lowcarb:hover {
-  box-shadow: 0 10px 25px rgba(168, 224, 99, 0.5);
-}
-
-.badge-lowcarb {
-  display: inline-block;
-  background: #27ae60;
-  color: white;
-  font-size: 0.7rem;
+.precio-container .precio {
+  font-size: 1.5rem;
   font-weight: bold;
-  padding: 0.25rem 0.6rem;
-  border-radius: 20px;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.5px;
+  color: #27ae60;
+  margin-bottom: 0;
 }
 
-/* MODAL */
+.precio-tachado {
+  font-size: 1.1rem;
+  color: #999;
+  text-decoration: line-through;
+  font-weight: bold;
+}
+
+/* ── PAPAS ESTILOS ── */
+.burrito-card.papas {
+  border-color: #f1c40f;
+  background: #fffbea;
+}
+
+.burrito-card.papas:hover {
+  box-shadow: 0 10px 25px rgba(241, 196, 15, 0.5);
+}
+
+/* ── CARRUSEL EN LA TARJETA DE PAPAS ── */
+.carrusel-card-container {
+  width: 100%;
+  margin: -1.5rem 0 1rem 0;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrusel-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 1rem;
+  margin: 0 auto;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.carrusel-card-controles {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.carrusel-card-btn {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.carrusel-card-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+/* ═══════════════════════════════════════════
+   MODAL
+   ═══════════════════════════════════════════ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -107,7 +172,43 @@
   margin-bottom: 1rem;
 }
 
-/* GRUPOS DE OPCIONES */
+.nota-papas {
+  background: #fffbea;
+  color: #b8860b;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  border: 1px solid #f1c40f;
+}
+
+/* ── BOTÓN LOW CARB ── */
+.btn-lowcarb-toggle {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  background: white;
+  border: 2px solid #a8e063;
+  color: #1e8449;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-lowcarb-toggle:hover {
+  background: #f2fce8;
+}
+
+.btn-lowcarb-toggle.activo {
+  background: #27ae60;
+  color: white;
+  border-color: #27ae60;
+}
+
+/* ── GRUPOS DE OPCIONES ── */
 .opcion-grupo {
   background: #f9f9f9;
   border-radius: 10px;
@@ -162,7 +263,7 @@
   font-weight: bold;
 }
 
-/* EXTRA */
+/* ── EXTRA ── */
 .extra-select {
   margin-bottom: 1rem;
 }
@@ -182,7 +283,7 @@
   font-size: 1rem;
 }
 
-/* CANTIDAD */
+/* ── CANTIDAD ── */
 .cantidad-control {
   display: flex;
   align-items: center;
@@ -213,7 +314,7 @@
   color: #999;
 }
 
-/* DESGLOSE */
+/* ── DESGLOSE ── */
 .desglose-modal {
   background: #fff8f0;
   border-radius: 10px;
@@ -236,7 +337,7 @@
   padding-top: 0.5rem;
 }
 
-/* BOTONES MODAL */
+/* ── BOTONES MODAL ── */
 .modal-botones {
   display: flex;
   gap: 1rem;
@@ -260,141 +361,4 @@
 .btn-agregar {
   background: #27ae60;
   color: white;
-}
-/* PAPAS */
-.burrito-card.papas {
-  border-color: #f1c40f;
-  background: #fffbea;
-}
-
-.burrito-card.papas:hover {
-  box-shadow: 0 10px 25px rgba(241, 196, 15, 0.5);
-}
-
-.badge-papas {
-  display: inline-block;
-  background: #f1c40f;
-  color: #7a5c00;
-  font-size: 0.7rem;
-  font-weight: bold;
-  padding: 0.25rem 0.6rem;
-  border-radius: 20px;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.5px;
-}
-
-.nota-papas {
-  background: #fffbea;
-  color: #b8860b;
-  padding: 0.5rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  text-align: center;
-  margin-bottom: 1rem;
-  border: 1px solid #f1c40f;
-}
-/* ── CARRUSEL EN LA TARJETA DE PAPAS ── *//* ── CARRUSEL EN LA TARJETA DE PAPAS ── */
-.carrusel-card-container {
-  width: 100%;
-  margin: -1.5rem 0 1rem 0; /* Solo margen negativo arriba para pegarlo al borde */
-  position: relative;
-  aspect-ratio: 1 / 1; 
-  overflow: hidden;
-  border-top-left-radius: 14px;
-  border-top-right-radius: 14px;
-  background: #f5f5f5; 
-  display: flex;
-  align-items: center;
-  justify-content: center; 
-}
-
-.carrusel-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; 
-  display: block;
-  padding: 1rem; 
-  margin: 0 auto; /* Asegura el centrado horizontal */
-  transition: opacity 0.3s ease-in-out;
-}
-
-.carrusel-card-controles {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
-  padding: 0 10px;
-  pointer-events: none;
-}
-
-.carrusel-card-btn {
-  background: rgba(0, 0, 0, 0.6);
-  color: white;
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  cursor: pointer;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s, transform 0.1s;
-}
-
-.carrusel-card-btn:hover {
-  background: rgba(0, 0, 0, 0.9);
-  transform: scale(1.1);
-}
-/* ── PRECIOS TACHADOS ── */
-.precio-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 1rem;
-}
-
-.precio-container .precio {
-  margin-bottom: 0; /* Quitamos el margen por defecto */
-}
-
-.precio-tachado {
-  font-size: 1.1rem;
-  color: #999;
-  text-decoration: line-through;
-  font-weight: bold;
-}
-
-/* ── BANNER DE PROMOCIÓN ── */
-.promo-banner {
-  background: #e74c3c;
-  color: white;
-  padding: 1rem;
-  border-radius: 12px;
-  margin: 0 auto 2rem auto;
-  max-width: 600px;
-  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
-  animation: pulse 2s infinite;
-}
-
-.promo-banner h2 {
-  margin: 0;
-  font-size: 1.8rem;
-  color: white;
-}
-
-.promo-banner p {
-  margin: 0.5rem 0 0 0;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-  100% { transform: scale(1); }
 }

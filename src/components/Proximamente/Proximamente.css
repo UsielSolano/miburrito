@@ -1,0 +1,110 @@
+.proximamente-container {
+  padding: 4rem 2rem;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.proximamente-card {
+  background: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 100%);
+  border: 3px dashed #ffb347;
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Animación de los iconos */
+.proximamente-iconos {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.icono-flotante {
+  display: inline-block;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.icono-flotante:nth-child(2) { animation-delay: 0.2s; }
+.icono-flotante:nth-child(3) { animation-delay: 0.4s; }
+.icono-flotante:nth-child(4) { animation-delay: 0.6s; }
+.icono-flotante:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.proximamente-card h2 {
+  color: #b03a2e;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.proximamente-card p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.proximamente-card strong {
+  color: #e74c3c;
+}
+
+/* Línea de "Muy pronto" */
+.proximamente-linea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.linea-punteada {
+  flex: 1;
+  height: 2px;
+  background-image: linear-gradient(to right, #ccc 50%, transparent 50%);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+}
+
+.texto-linea {
+  font-weight: 800;
+  color: #ffb347;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+.proximamente-footer {
+  font-size: 0.95rem !important;
+  color: #888 !important;
+  font-style: italic;
+  margin-bottom: 0 !important;
+}
+
+/* Animación de entrada */
+.proximamente-card {
+  animation: aparecer 0.6s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

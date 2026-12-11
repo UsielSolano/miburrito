@@ -3,17 +3,10 @@ import { useCarrito } from '../../context/useCarrito';
 import './MenuBurritos.css';
 
 const burritos = [
-  { nombre: 'Pollo', proteina: 'Pollo', precio: 100, precioOriginal: 120 },
+  { nombre: 'Pollo', proteina: 'Pollo', precio: 90, precioOriginal: 110 },
   { nombre: 'Arrachera', proteina: 'Arrachera', precio: 110, precioOriginal: 130 },
   { nombre: 'Adobada', proteina: 'Adobada', precio: 100, precioOriginal: 120 },
-  { nombre: 'Natural', proteina: 'Natural', precio: 85, precioOriginal: 95 },
-];
-
-const burritosLowCarb = [
-  { nombre: 'Pollo ', proteina: 'Pollo', precio: 100, precioOriginal: 120 },
-  { nombre: 'Arrachera ', proteina: 'Arrachera', precio: 110, precioOriginal: 130 },
-  { nombre: 'Adobada ', proteina: 'Adobada', precio: 100, precioOriginal: 120 },
-  { nombre: 'Natural ', proteina: 'Natural', precio: 85, precioOriginal: 95 },
+  { nombre: 'Natural', proteina: 'Natural', precio: 75, precioOriginal: 95 },
 ];
 
 const papas = [{ nombre: 'Papas Gajo', precio: 85 }];
@@ -25,8 +18,8 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
     <section className="menu-section" id="menu">
       {/* BANNER DE PROMOCIÓN */}
       <div className="promo-banner">
-        <h2>🔥PROMOCIÓN POR APERTURA🔥</h2>
-        <p>¡Todos los burritos con descuento!</p>
+        <h2>🔥 SÚPER PROMOCIÓN 🔥</h2>
+        <p>¡Todos los burritos con $20 de descuento!</p>
       </div>
 
       <h2>Menú de Burritos</h2>
@@ -37,20 +30,6 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
         {burritos.map((b, i) => (
           <BurritoCard key={`normal-${i}`} burrito={b} />
         ))}
-      </div>
-
-      <div className="lowcarb-seccion">
-        <div className="lowcarb-header">
-          <h2>Línea Low Carb </h2>
-          <p className="menu-nota">
-            Sin tortilla · Lechuga, arroz rojo, frijol y jitomate · Salsas, aderezos y pico de gallo (1 de cada uno gratis)
-          </p>
-        </div>
-        <div className="menu-grid">
-          {burritosLowCarb.map((b, i) => (
-            <BurritoCard key={`lowcarb-${i}`} burrito={b} esLowCarb />
-          ))}
-        </div>
       </div>
 
       {/* ───── PAPAS GAJO ───── */}
