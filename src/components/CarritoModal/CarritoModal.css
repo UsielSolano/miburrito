@@ -371,7 +371,9 @@
   margin-bottom: 0.3rem;
 }
 
-.form-grupo input {
+/* 🔥 AQUÍ ESTÁ EL CAMBIO: Aplica a inputs y selects */
+.form-grupo input,
+.form-grupo select {
   padding: 0.6rem;
   border: 2px solid #ddd;
   border-radius: 8px;
@@ -379,16 +381,26 @@
   transition: border-color 0.2s;
   background: white;
   color: #333;
+  width: 100%; /* Asegura que ocupe todo el ancho */
+  box-sizing: border-box; /* Para que el padding no desborde el ancho */
 }
 
-.form-grupo input:focus {
+.form-grupo input:focus,
+.form-grupo select:focus {
   outline: none;
   border-color: #ffb347;
 }
 
-.form-grupo input.error {
+.form-grupo input.error,
+.form-grupo select.error {
   border-color: #e74c3c;
   background: #fdecea;
+}
+
+.form-grupo input:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
 }
 
 .error-msg {
