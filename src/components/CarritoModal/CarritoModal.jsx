@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useCarrito } from '../../context/useCarrito';
-import { ZONAS_ENVIO } from '../../data/zonasEnvio'; // Importación directa de tus datos
+import { ZONAS_ENVIO } from '../../data/zonasEnvio';
 import Horario from '../Horario/Horario';
 import './CarritoModal.css';
 
@@ -24,7 +24,8 @@ const formatearOpciones = (item) => {
     .filter(([, n]) => n > 0)
     .map(([a, n]) => (n > 1 ? `${a} x${n}` : a));
   if (aderezos.length) partes.push(`Aderezo: ${aderezos.join(', ')}`);
-  if (item.picoDeGallo > 0) partes.push(`Pico de gallo x${item.picoDeGallo}`);
+  
+  // SE ELIMINÓ EL PICO DE GALLO DE AQUÍ
   return partes.join(' · ');
 };
 
@@ -44,12 +45,10 @@ const CarritoModal = ({ onCerrar }) => {
 
   const esEnvio = tipoEntrega === 'envio';
 
-  // 🔥 Buscamos las colonias del CP ingresado
   const coloniasDisponibles = ZONAS_ENVIO.filter(
     (z) => z.cp === formEnvio.cp
   ).sort((a, b) => a.colonia.localeCompare(b.colonia));
 
-  // 🔥 Buscamos los datos exactos de la colonia seleccionada
   const zonaSeleccionada = ZONAS_ENVIO.find(
     (z) => z.cp === formEnvio.cp && z.colonia === formEnvio.colonia
   );
@@ -65,13 +64,12 @@ const CarritoModal = ({ onCerrar }) => {
   const handleChangeForm = (campo, valor) => {
     setFormEnvio((prev) => {
       const nuevoForm = { ...prev, [campo]: valor };
-      // Si cambia el CP, borramos la colonia para evitar errores
       if (campo === 'cp' && valor !== prev.cp) {
         nuevoForm.colonia = '';
       }
       return nuevoForm;
     });
-
+    
     if (errores[campo]) {
       setErrores((prev) => ({ ...prev, [campo]: '' }));
     }
@@ -108,12 +106,12 @@ const CarritoModal = ({ onCerrar }) => {
     if (!tipoEntrega) return alert('Por favor selecciona Envío a domicilio o Pick Up');
     if (!tipoPago) return alert('Por favor selecciona un tipo de pago');
     if (carrito.length === 0) return alert('Tu carrito está vacío');
-
+    
     if (esEnvio) {
       if (!validarFormulario()) return alert('Completa todos los campos de la dirección de envío');
       if (costoEnvio === null) return alert('No tenemos cobertura para ese CP/Colonia.');
     }
-
+    
     if (tipoPago === 'efectivo') {
       if (!pagoCon.trim()) return alert('Indica con cuánto pagarás');
       if (!cambioValido) return alert('El monto con el que pagas debe ser mayor o igual al total');
@@ -141,7 +139,9 @@ const CarritoModal = ({ onCerrar }) => {
       if (salsas) mensaje += `   + Salsa: ${salsas}\n`;
       const aderezos = Object.entries(item.aderezos || {}).filter(([, n]) => n > 0).map(([a, n]) => (n > 1 ? `${a} x${n}` : a)).join(', ');
       if (aderezos) mensaje += `   + Aderezo: ${aderezos}\n`;
-      if (item.picoDeGallo > 0) mensaje += `   + Pico de gallo x${item.picoDeGallo}\n`;
+      
+      // SE ELIMINÓ EL PICO DE GALLO DEL MENSAJE
+      
       if (item.extraProteina) mensaje += `   + Extra: ${item.extraProteina} (+$15)\n`;
       mensaje += `   Subtotal: $${item.precioTotal}\n\n`;
     });
@@ -231,34 +231,30 @@ const CarritoModal = ({ onCerrar }) => {
 
                 <div className="form-grupo">
                   <label>Colonia *</label>
-
-                  <input
-                    type="text"
-                    list="colonias-disponibles"
-                    value={formEnvio.colonia}
-                    onChange={(e) => handleChangeForm('colonia', e.target.value)}
-                    placeholder={
-                      formEnvio.cp.length === 5
-                        ? "Escribe tu colonia"
-                        : "Primero ingresa tu CP"
-                    }
-                    disabled={formEnvio.cp.length !== 5}
-                    className={errores.colonia ? 'error' : ''}
-                    autoComplete="off"
-                  />
-
-                  {/* Datalist con las opciones disponibles */}
-                  <datalist id="colonias-disponibles">
-                    {coloniasDisponibles.map((z) => (
-                      <option key={z.colonia} value={z.colonia}>
-                        {z.colonia} — Envío: ${z.costo}
-                      </option>
-                    ))}
-                  </datalist>
-
-                  {errores.colonia && (
-                    <span className="error-msg">{errores.colonia}</span>
+                  {formEnvio.cp.length === 5 && coloniasDisponibles.length > 0 ? (
+                    <select
+                      value={formEnvio.colonia}
+                      onChange={(e) => handleChangeForm('colonia', e.target.value)}
+                      className={errores.colonia ? 'error' : ''}
+                    >
+                      <option value="">Selecciona tu colonia</option>
+                      {coloniasDisponibles.map((z) => (
+                        <option key={z.colonia} value={z.colonia}>
+                          {z.colonia} — Envío: ${z.costo}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={formEnvio.colonia}
+                      onChange={(e) => handleChangeForm('colonia', e.target.value)}
+                      placeholder={formEnvio.cp.length === 5 ? "No hay cobertura" : "Primero ingresa tu CP"}
+                      disabled={formEnvio.cp.length === 5 && coloniasDisponibles.length === 0}
+                      className={errores.colonia ? 'error' : ''}
+                    />
                   )}
+                  {errores.colonia && <span className="error-msg">{errores.colonia}</span>}
                 </div>
 
                 <div className="form-fila">
@@ -291,7 +287,7 @@ const CarritoModal = ({ onCerrar }) => {
                   <div className={`envio-calculado ${costoEnvio === null ? 'envio-error' : ''}`}>
                     {costoEnvio !== null ? (
                       <>
-                        <p>✅ Cobertura confirmada {zonaSeleccionada.zona}</p>
+                        <p>✅ Cobertura confirmada · Zona {zonaSeleccionada.zona}</p>
                         <p>Costo de envío: <strong>${costoEnvio}</strong></p>
                       </>
                     ) : (

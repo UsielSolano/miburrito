@@ -19,7 +19,7 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
       {/* BANNER DE PROMOCIÓN */}
       <div className="promo-banner">
         <h2>🔥 SÚPER PROMOCIÓN 🔥</h2>
-        <p>¡Todos los burritos con $20 de descuento!</p>
+        <p>¡Todos los burritos con descuento!</p>
       </div>
 
       <h2>Menú de Burritos</h2>
