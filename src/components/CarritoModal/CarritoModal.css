@@ -26,6 +26,7 @@
   background: #ffffff;
   border-radius: 20px;
   padding: 2rem;
+  padding-bottom: 3rem; /* 🔥 MARGEN EXTRA ABAJO DEL MODAL */
   max-width: 550px;
   width: 100%;
   max-height: 90vh;
@@ -371,7 +372,6 @@
   margin-bottom: 0.3rem;
 }
 
-/* 🔥 AQUÍ ESTÁ EL CAMBIO: Aplica a inputs y selects */
 .form-grupo input,
 .form-grupo select {
   padding: 0.6rem;
@@ -381,8 +381,8 @@
   transition: border-color 0.2s;
   background: white;
   color: #333;
-  width: 100%; /* Asegura que ocupe todo el ancho */
-  box-sizing: border-box; /* Para que el padding no desborde el ancho */
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-grupo input:focus,
@@ -503,6 +503,7 @@
   cursor: pointer;
   transition: background 0.3s, transform 0.1s;
   margin-top: 0.5rem;
+  margin-bottom: 1rem; /* 🔥 MARGEN EXTRA PARA EL BOTÓN */
 }
 
 .btn-hacer-pedido:hover {
@@ -524,6 +525,7 @@
 
   .carrito-modal {
     padding: 1.25rem;
+    padding-bottom: 2.5rem; /* 🔥 AJUSTE RESPONSIVE DEL MARGEN */
     max-height: 95vh;
     border-radius: 16px;
   }
