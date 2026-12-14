@@ -20,6 +20,9 @@ const MenuBurritos = ({ onAbrirCarrito }) => {
       <div className="promo-banner">
         <h2>🔥 SÚPER PROMOCIÓN 🔥</h2>
         <p>¡Todos los burritos con descuento!</p>
+        <p className="promo-vigencia">
+          Promoción válida hasta 16 de Diciembre 2026
+        </p>
       </div>
 
       <h2>Menú de Burritos</h2>

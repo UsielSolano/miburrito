@@ -29,12 +29,16 @@
 .promo-banner {
   background: #e74c3c;
   color: white;
-  padding: 1rem;
+  padding: 1.5rem 1rem; /* Un poco más de espacio vertical */
   border-radius: 12px;
   margin: 0 auto 2rem auto;
   max-width: 600px;
   box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
   animation: pulse 2s infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem; /* Separación entre textos */
 }
 
 .promo-banner h2 {
@@ -44,9 +48,21 @@
 }
 
 .promo-banner p {
-  margin: 0.5rem 0 0 0;
+  margin: 0;
   font-size: 1rem;
   font-weight: 500;
+}
+
+/* 🔥 ESTILO PARA LA VIGENCIA */
+.promo-vigencia {
+  margin-top: 0.5rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.2); /* Fondo semi-transparente */
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 @keyframes pulse {
